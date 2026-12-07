@@ -5,11 +5,23 @@
 .flutter-plugins-dependencies
 .pub-cache/
 
-# Node / SvelteKit
+# Node / pnpm
 node_modules/
 .svelte-kit/
 build/
 dist/
+.pnpm-store/
+.pnpm-state*
+
+# Turbo
+.turbo/
+
+# Lockfiles ajenos (este repo usa pnpm-lock.yaml)
+package-lock.json
+bun.lock
+bun.lockb
+yarn.lock
+npm-shrinkwrap.json
 
 # Env y locales
 .env

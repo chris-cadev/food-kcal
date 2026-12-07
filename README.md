@@ -1,4 +1,4 @@
-# Food Kcal — monorepo v0.0
+# Food Kcal — monorepo v0.1
 
 App minimalista personal: log de comida + inventario de refri, offline-first con cola hacia LLM. Investigación previa en `lab/bitepal-screen-tree`.
 
@@ -9,12 +9,18 @@ App minimalista personal: log de comida + inventario de refri, offline-first con
 - `apps/www` — Svelte estático (landing pública).
 - `docs/` — Diátaxis: `tutorials/`, `how-to/`, `reference/`, `explanation/`.
 
-## Cómo correr (mise)
+## Toolchain (v0.1)
+
+**pnpm 10** workspaces + **Turborepo** (caché local) + **mise** (toolchains y wrappers).
 
 ```bash
-mise run dev:mobile   # Flutter
-mise run dev:web      # SvelteKit visor
-mise run dev:www      # landing
-mise run build:all    # verifica las 3 apps
-mise run lint:all     # verifica estructura
+mise install          # fija pnpm 10
+pnpm install          # instala web + www
+mise run dev:web      # visor en dev (turbo)
+mise run dev:www      # landing en dev (turbo)
+mise run dev:mobile   # Flutter (requiere SDK)
+mise run build:all    # turbo run build + chequeo móvil
+mise run lint:all     # turbo run lint check
 ```
+
+Verificación: `mise run lint:all` y `mise run build:all` en verde.

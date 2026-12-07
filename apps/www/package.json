@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "vite dev",
-    "build": "node ./scripts/build-static.mjs"
+    "build": "node ./scripts/build-static.mjs",
+    "lint": "node --check ./scripts/build-static.mjs && echo www-lint-ok"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.0",

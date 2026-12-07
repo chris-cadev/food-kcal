@@ -23,4 +23,4 @@
 ## 4. Integración
 
 - [x] 4.1 Correr `mise run lint:all` y `mise run build:all` en verde. Verificar salida sin errores.
-- [ ] 4.2 Commit inicial `v0.0` + tag. Verificar con `git log --oneline` y `git tag`.
+- [x] 4.2 Commit inicial `v0.0` + tag. Verificar con `git log --oneline` y `git tag`.
