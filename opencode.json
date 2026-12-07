@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "agents": {
+    "plan": { "model": "opencode/gpt-5.x", "description": "Use proactively before any implementation to plan OpenSpec artifacts" },
+    "coder": { "model": "opencode/claude-sonnet-4-5", "description": "Implements OpenSpec tasks, writes app code and flows" },
+    "tester": { "model": "opencode/gemini-2.5-flash", "description": "Runs checks (flutter analyze, svelte-check, builds) and reports evidence" },
+    "reviewer": { "model": "opencode/gpt-5.x", "description": "Reviews code and OpenSpec artifacts for quality" }
+  }
+}

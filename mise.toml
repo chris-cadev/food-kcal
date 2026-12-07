@@ -1,0 +1,32 @@
+# food-kcal monorepo — mise runner v0.0
+
+[tasks."dev:mobile"]
+description = "Corre app Flutter en debug (placeholder v0.0)"
+run = "cd apps/mobile && flutter run"
+
+[tasks."dev:web"]
+description = "Corre visor SvelteKit en dev"
+run = "cd apps/web && npm run dev"
+
+[tasks."dev:www"]
+description = "Corre landing Svelte en dev"
+run = "cd apps/www && npm run dev"
+
+[tasks."build:all"]
+description = "Build placeholders de las 3 apps (v0.0: verifica estructura)"
+run = """
+echo "== mobile ==" && test -f apps/mobile/pubspec.yaml && test -f apps/mobile/lib/main.dart && echo mobile-ok
+echo "== web ==" && test -f apps/web/package.json && test -f apps/web/src/routes/+page.svelte && echo web-ok
+echo "== www ==" && test -f apps/www/package.json && echo www-ok
+"""
+
+[tasks."lint:all"]
+description = "Lint placeholders (v0.0: verifica archivos requeridos)"
+run = """
+test -f mise.toml && echo mise-ok
+test -f README.md && echo readme-ok
+test -f AGENTS.md && echo agents-ok
+test -f apps/mobile/pubspec.yaml && echo mobile-ok
+test -f apps/web/package.json && echo web-ok
+test -f apps/www/package.json && echo www-ok
+"""

@@ -1,0 +1,22 @@
+# Flutter
+**/build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+
+# Node / SvelteKit
+node_modules/
+.svelte-kit/
+build/
+dist/
+
+# Env y locales
+.env
+.env.*
+!.env.example
+
+# OS / editores
+.DS_Store
+.idea/
+.vscode/
