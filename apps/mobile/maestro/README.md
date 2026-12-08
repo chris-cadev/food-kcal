@@ -3,13 +3,14 @@
 Flows por texto (Semantics), no por coordenadas. Ver
 `openspec/changes/e2e-maestro-best-practices/` para el plan.
 
-## Correr
+## Correr (físico)
 
 ```bash
-# Primera vez en un dispositivo (instala driver, un tap manual)
+# Setup único por dispositivo: instala el driver y lo deja persistente.
+# Pide 2 prompts en HyperOS (uno por APK): marca Remember + Install en ambos.
 mise run e2e:mobile:first
 
-# Loop diario (reutiliza driver, cero taps)
+# Loop (cero taps): el flag salta install/uninstall si el driver ya está.
 mise run e2e:mobile
 
 # Solo smoke + reporte junit (CI)
@@ -17,10 +18,23 @@ maestro test --no-reinstall-driver --format JUNIT --output apps/mobile/maestro/j
   --include-tags smoke apps/mobile/maestro/
 ```
 
-Si el driver se corrompe o se actualiza Maestro, corre una vez sin el
-flag para reinstalarlo (`mise run e2e:mobile:first`). En HyperOS/MIUI el
-diálogo de "Instalar" es del driver, no del APK; como opcional se puede
-activar `Instalar vía USB` en Opciones de desarrollador.
+Regla de oro: en físico, siempre con `--no-reinstall-driver` (o vía los
+tasks). Un `maestro test` plano desinstala el driver al cerrar
+(`AndroidDriver.close()`, verificado en PR mobile-dev-inc/Maestro#2682) y
+el siguiente run vuelve a pedir taps.
+
+## Driver y HyperOS
+
+- El diálogo de "Instalar" es del driver (`dev.mobile.maestro` +
+  `dev.mobile.maestro.test`), no del APK de la app. `Install vía USB`
+  debe estar activado, pero HyperOS igual confirma cada paquete nuevo;
+  el "Remember" muere con el uninstall, por eso todo run plano = prompts.
+- Si el driver se corrompe o se actualiza el CLI de Maestro, repetir el
+  setup: desinstalar el driver (`adb uninstall dev.mobile.maestro` y
+  `dev.mobile.maestro.test`) + `mise run e2e:mobile:first`. No usar un run
+  plano para reinstalar: desinstalaría al cerrar.
+- Emulador `pallets_api36` (fallback): sin diálogo MIUI, no necesita setup;
+  el flag es inocuo ahí.
 
 ## Reporte junit (CI)
 
@@ -29,7 +43,7 @@ Verificado contra `maestro test --help` (2.13.0): `--format JUNIT`,
 `--[no-]reinstall-driver` existen.
 
 ```bash
-maestro test --format JUNIT --output apps/mobile/maestro/junit.xml \
+maestro test --no-reinstall-driver --format JUNIT --output apps/mobile/maestro/junit.xml \
   --include-tags smoke apps/mobile/maestro/
 ```
 
