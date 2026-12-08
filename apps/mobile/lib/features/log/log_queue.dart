@@ -311,6 +311,42 @@ final waterMlProvider = Provider<int>((ref) {
   return ml;
 });
 
+/// Water goal in percent (persisted via goals screen, default 67).
+/// Meta (%) lives here, ingesta (ml) in [waterMlProvider]: never mixed.
+class WaterGoalPct extends Notifier<double> {
+  @override
+  double build() => 67;
+  set value(double v) => state = v;
+}
+
+final waterGoalPctProvider =
+    NotifierProvider<WaterGoalPct, double>(WaterGoalPct.new);
+
+/// Water goal in ml: percent of the 2000ml base.
+final waterGoalMlProvider = Provider<int>((ref) {
+  return (ref.watch(waterGoalPctProvider) / 100 * 2000).round();
+});
+
+/// Latest weighed value in kg, parsed from the newest `kind=weight` log.
+/// Null when nothing was ever weighed: the HUD shows `—`, never a fixed.
+final latestWeightProvider = Provider<double?>((ref) {
+  final re = RegExp(r'([\d]+(?:[.,]\d+)?)\s*kg');
+  for (final l in _logsOf(ref.watch(logQueueProvider)).reversed) {
+    if (l.kind != 'weight') continue;
+    final m = re.firstMatch(l.content ?? '');
+    if (m != null) {
+      return double.tryParse(m.group(1)!.replaceAll(',', '.'));
+    }
+  }
+  return null;
+});
+
+/// Whether a fasting window was opened (any `kind=fasting` log).
+final fastingActiveProvider = Provider<bool>((ref) {
+  return _logsOf(ref.watch(logQueueProvider))
+      .any((l) => l.kind == 'fasting');
+});
+
 /// HP 0..6: comidas (max 3) + agua>=1500 + en rango + ayuno/log peso.
 final hpProvider = Provider<int>((ref) {
   final logs = _logsOf(ref.watch(logQueueProvider));

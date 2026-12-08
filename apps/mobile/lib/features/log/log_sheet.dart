@@ -23,7 +23,7 @@ class _LogSheetState extends ConsumerState<LogSheet> {
   List<String> _recents = [
     'morrón 9kcal',
     'cebolla 4kcal',
-    'ensalada huevo 354kcal'
+    'ensalada huevo 354kcal',
   ];
 
   @override
@@ -39,80 +39,103 @@ class _LogSheetState extends ConsumerState<LogSheet> {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text('> NUEVO_LOG_',
-                    style: TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.cyan)),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: const Text(AppStrings.close,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Semantics(
+                    label: '> NUEVO_LOG_',
+                    excludeSemantics: true,
+                    container: true,
+                    child: const Text(
+                      '> NUEVO_LOG_',
                       style: TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.cyan)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            _row('Entrenamiento', '201 kcal restantes', '>', () async {
-              await ref
-                  .read(logQueueProvider.notifier)
-                  .addWorkout('workout 30min');
-              if (mounted) Navigator.of(context).pop();
-            }),
-            _row('Peso', '79,5 kg', '>', () => _openSimple('PESO kg', 'peso')),
-            _row('Agua', '0 ml', '>', () => _openSimple('AGUA ml', 'agua')),
-            _row('Ayuno', 'Programado a las 17:45', '[INICIO]', () async {
-              await ref
-                  .read(logQueueProvider.notifier)
-                  .startFasting('ayuno inicio');
-              if (mounted) Navigator.of(context).pop();
-            }),
-            const Divider(color: TerminalTokens.border),
-            Row(
-              children: [
-                _action('Ingresar kcal', () => setState(() => _tab = 0)),
-                _action('Describir', () => setState(() => _tab = 1)),
-                _action('Buscar', () => setState(() => _tab = 2)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (_tab == 0) _quickAdd(),
-            if (_tab == 1) _describeBox(),
-            if (_tab == 2) _searchBox(),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.cyan,
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: const Text(
+                      AppStrings.close,
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.cyan,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              _row('Entrenamiento', '201 kcal restantes', '>', () async {
+                await ref
+                    .read(logQueueProvider.notifier)
+                    .addWorkout('workout 30min');
+                if (mounted) Navigator.of(context).pop();
+              }),
+              _row(
+                'Peso',
+                '79,5 kg',
+                '>',
+                () => _openSimple('PESO kg', 'peso'),
+              ),
+              _row('Agua', '0 ml', '>', () => _openSimple('AGUA ml', 'agua')),
+              _row('Ayuno', 'Programado a las 17:45', '[INICIO]', () async {
+                await ref
+                    .read(logQueueProvider.notifier)
+                    .startFasting('ayuno inicio');
+                if (mounted) Navigator.of(context).pop();
+              }),
+              const Divider(color: TerminalTokens.border),
+              Row(
+                children: [
+                  _action('Ingresar kcal', () => setState(() => _tab = 0)),
+                  _action('Describir', () => setState(() => _tab = 1)),
+                  _action('Buscar', () => setState(() => _tab = 2)),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (_tab == 0) _quickAdd(),
+              if (_tab == 1) _describeBox(),
+              if (_tab == 2) _searchBox(),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
                     'Escanear alimento\n954 kcal restantes',
                     style: TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.text,
-                        fontSize: 12)),
-                GestureDetector(
-                  onTap: () => _openScan(),
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                        color: TerminalTokens.text),
-                    child: const Text('(O)',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: Colors.black)),
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                      fontSize: 12,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  GestureDetector(
+                    onTap: () => _openScan(),
+                    child: Container(
+                      width: 48,
+                      height: 48,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        color: TerminalTokens.text,
+                      ),
+                      child: const Text(
+                        '(O)',
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -127,29 +150,37 @@ class _LogSheetState extends ConsumerState<LogSheet> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(t,
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.text)),
-              Text(s,
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 11)),
+              Text(
+                t,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.text,
+                ),
+              ),
+              Text(
+                s,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 11,
+                ),
+              ),
             ],
           ),
           GestureDetector(
             onTap: onTap,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: const BoxDecoration(
-                  border:
-                      Border.fromBorderSide(TerminalTokens.borderSide)),
-              child: Text(btn,
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.cyan)),
+                border: Border.fromBorderSide(TerminalTokens.borderSide),
+              ),
+              child: Text(
+                btn,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.cyan,
+                ),
+              ),
             ),
           ),
         ],
@@ -165,13 +196,17 @@ class _LogSheetState extends ConsumerState<LogSheet> {
           margin: const EdgeInsets.only(right: 6),
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: const BoxDecoration(
-              border: Border.fromBorderSide(TerminalTokens.borderSide)),
-          child: Text(l,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  fontFamily: 'monospace',
-                  color: TerminalTokens.dim,
-                  fontSize: 11)),
+            border: Border.fromBorderSide(TerminalTokens.borderSide),
+          ),
+          child: Text(
+            l,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'monospace',
+              color: TerminalTokens.dim,
+              fontSize: 11,
+            ),
+          ),
         ),
       ),
     );
@@ -184,20 +219,26 @@ class _LogSheetState extends ConsumerState<LogSheet> {
         for (final q in quick)
           ListTile(
             dense: true,
-            title: Text(q,
-                style: const TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.text,
-                    fontSize: 12)),
-            trailing: const Text('[+]',
-                style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.cyan)),
+            title: Text(
+              q,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.text,
+                fontSize: 12,
+              ),
+            ),
+            trailing: const Text(
+              '[+]',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.cyan,
+              ),
+            ),
             onTap: () => showModalBottomSheet(
-                context: context,
-                backgroundColor: TerminalTokens.panel,
-                builder: (_) =>
-                    IngredientModal(name: q.split(' ').first)),
+              context: context,
+              backgroundColor: TerminalTokens.panel,
+              builder: (_) => IngredientModal(name: q.split(' ').first),
+            ),
           ),
       ],
     );
@@ -211,8 +252,9 @@ class _LogSheetState extends ConsumerState<LogSheet> {
             controller: _describe,
             style: const TextStyle(fontFamily: 'monospace'),
             decoration: const InputDecoration(
-                hintText: 'Describe tu comida_',
-                hintStyle: TextStyle(fontFamily: 'monospace')),
+              hintText: 'Describe tu comida_',
+              hintStyle: TextStyle(fontFamily: 'monospace'),
+            ),
           ),
         ),
         GestureDetector(
@@ -223,12 +265,12 @@ class _LogSheetState extends ConsumerState<LogSheet> {
             if (mounted) Navigator.of(context).pop();
           },
           child: Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             color: TerminalTokens.cyan,
-            child: const Text('[Agregar]',
-                style: TextStyle(
-                    fontFamily: 'monospace', color: Colors.black)),
+            child: const Text(
+              '[Agregar]',
+              style: TextStyle(fontFamily: 'monospace', color: Colors.black),
+            ),
           ),
         ),
       ],
@@ -243,66 +285,82 @@ class _LogSheetState extends ConsumerState<LogSheet> {
             Expanded(
               child: TextField(
                 controller: _search,
-                style:
-                    const TextStyle(fontFamily: 'monospace'),
+                style: const TextStyle(fontFamily: 'monospace'),
                 decoration: const InputDecoration(
-                    hintText: 'Buscar_ [mic]',
-                    hintStyle:
-                        TextStyle(fontFamily: 'monospace')),
+                  hintText: 'Buscar_ [mic]',
+                  hintStyle: TextStyle(fontFamily: 'monospace'),
+                ),
               ),
             ),
             GestureDetector(
-              onTap: () =>
-                  setState(() => _micDenied = !_micDenied),
-              child: Text(_micDenied ? AppStrings.micUnavailable : '[mic]',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.cyan,
-                      fontSize: 11)),
+              onTap: () => setState(() => _micDenied = !_micDenied),
+              child: Text(
+                _micDenied ? AppStrings.micUnavailable : '[mic]',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.cyan,
+                  fontSize: 11,
+                ),
+              ),
             ),
           ],
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text('[Recientes][Guardadas]',
-                style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.dim,
-                    fontSize: 11)),
+            const Text(
+              '[Recientes][Guardadas]',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.dim,
+                fontSize: 11,
+              ),
+            ),
             GestureDetector(
               onTap: () => setState(() => _recents = []),
-              child: const Text(AppStrings.deleteAll,
-                  style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 11)),
+              child: const Text(
+                AppStrings.deleteAll,
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 11,
+                ),
+              ),
             ),
           ],
         ),
         if (_recents.isEmpty)
-          const Text(AppStrings.noRecents,
-              style: TextStyle(
-                  fontFamily: 'monospace',
-                  color: TerminalTokens.dim,
-                  fontSize: 11)),
+          const Text(
+            AppStrings.noRecents,
+            style: TextStyle(
+              fontFamily: 'monospace',
+              color: TerminalTokens.dim,
+              fontSize: 11,
+            ),
+          ),
         for (final r in _recents)
           ListTile(
             dense: true,
-            title: Text(r,
-                style: const TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.text,
-                    fontSize: 12)),
-            trailing: const Text('[+]',
-                style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.cyan)),
+            title: Text(
+              r,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.text,
+                fontSize: 12,
+              ),
+            ),
+            trailing: const Text(
+              '[+]',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.cyan,
+              ),
+            ),
             onTap: () => showModalBottomSheet(
-                context: context,
-                backgroundColor: TerminalTokens.panel,
-                builder: (_) =>
-                    IngredientModal(name: r.split(' ').first)),
+              context: context,
+              backgroundColor: TerminalTokens.panel,
+              builder: (_) => IngredientModal(name: r.split(' ').first),
+            ),
           ),
       ],
     );
@@ -311,154 +369,169 @@ class _LogSheetState extends ConsumerState<LogSheet> {
   void _openSimple(String title, String kind) {
     _amount.clear();
     showDialog(
-        context: context,
-        builder: (_) => Dialog(
-              backgroundColor: TerminalTokens.panel,
-              shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.zero),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('> $title cantidad_',
-                        style: const TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.cyan)),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: _amount,
-                      keyboardType: TextInputType.number,
-                      style:
-                          const TextStyle(fontFamily: 'monospace'),
-                      decoration: const InputDecoration(
-                          hintText: 'cantidad_',
-                          hintStyle:
-                              TextStyle(fontFamily: 'monospace')),
-                    ),
-                    const SizedBox(height: 8),
-                    GestureDetector(
-                      onTap: () async {
-                        final notifier =
-                            ref.read(logQueueProvider.notifier);
-                        final v = double.tryParse(
-                                _amount.text.trim().replaceAll(',', '.')) ??
-                            0;
-                        if (kind == 'agua') {
-                          await notifier.addWater(
-                              v <= 0 ? 250 : v.round());
-                        } else if (kind == 'peso') {
-                          await notifier.addWeight(
-                              v <= 0 ? 79.5 : v);
-                        } else if (kind == 'ayuno') {
-                          await notifier.startFasting('ayuno inicio');
-                        } else {
-                          await notifier.addWorkout('$kind $v');
-                        }
-                        if (mounted) {
-                          Navigator.of(context)
-                            ..pop()
-                            ..pop();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content:
-                                      Text(AppStrings.logSaved)));
-                        }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        color: TerminalTokens.cyan,
-                        child: const Text('[Guardar] log saved_',
-                            style: TextStyle(
-                                fontFamily: 'monospace',
-                                color: Colors.black)),
-                      ),
-                    ),
-                  ],
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: TerminalTokens.panel,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '> $title cantidad_',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.cyan,
                 ),
               ),
-            ));
+              const SizedBox(height: 8),
+              TextField(
+                controller: _amount,
+                keyboardType: TextInputType.number,
+                style: const TextStyle(fontFamily: 'monospace'),
+                decoration: const InputDecoration(
+                  hintText: 'cantidad_',
+                  hintStyle: TextStyle(fontFamily: 'monospace'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              GestureDetector(
+                onTap: () async {
+                  final notifier = ref.read(logQueueProvider.notifier);
+                  final v =
+                      double.tryParse(
+                        _amount.text.trim().replaceAll(',', '.'),
+                      ) ??
+                      0;
+                  if (kind == 'agua') {
+                    await notifier.addWater(v <= 0 ? 250 : v.round());
+                  } else if (kind == 'peso') {
+                    await notifier.addWeight(v <= 0 ? 79.5 : v);
+                  } else if (kind == 'ayuno') {
+                    await notifier.startFasting('ayuno inicio');
+                  } else {
+                    await notifier.addWorkout('$kind $v');
+                  }
+                  if (mounted) {
+                    Navigator.of(context)
+                      ..pop()
+                      ..pop();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text(AppStrings.logSaved)),
+                    );
+                  }
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  color: TerminalTokens.cyan,
+                  child: const Text(
+                    '[Guardar] log saved_',
+                    style: TextStyle(
+                      fontFamily: 'monospace',
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _openScan() {
     final textCtrl = TextEditingController();
     showDialog(
-        context: context,
-        builder: (_) => Dialog(
-              backgroundColor: TerminalTokens.panel,
-              shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.zero),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text('> SCAN_ [flash] [gallery] (O)',
-                            style: TextStyle(
-                                fontFamily: 'monospace',
-                                color: TerminalTokens.cyan,
-                                fontSize: 12)),
-                        GestureDetector(
-                          onTap: () => Navigator.of(context).pop(),
-                          child: const Text(AppStrings.close,
-                              style: TextStyle(
-                                  fontFamily: 'monospace',
-                                  color: TerminalTokens.cyan,
-                                  fontSize: 12)),
-                        ),
-                      ],
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: TerminalTokens.panel,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    '> SCAN_ [flash] [gallery] (O)',
+                    style: TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.cyan,
+                      fontSize: 12,
                     ),
-                    const SizedBox(height: 8),
-                    const Text('[preview mock sin camara real]',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.dim)),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: textCtrl,
-                      style:
-                          const TextStyle(fontFamily: 'monospace'),
-                      decoration: const InputDecoration(
-                          hintText: 'text_log: __________',
-                          hintStyle:
-                              TextStyle(fontFamily: 'monospace')),
+                  ),
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: const Text(
+                      AppStrings.close,
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.cyan,
+                        fontSize: 12,
+                      ),
                     ),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: () async {
-                        final t = textCtrl.text.trim();
-                        if (t.isEmpty) return;
-                        await ref
-                            .read(logQueueProvider.notifier)
-                            .addText(t);
-                        if (context.mounted) {
-                          Navigator.of(context)
-                            ..pop()
-                            ..pop();
-                        }
-                      },
-                      child: const Text('[Guardar text_log]',
-                          style: TextStyle(
-                              fontFamily: 'monospace',
-                              color: TerminalTokens.cyan)),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                        setState(() => _tab = 0);
-                      },
-                      child: const Text('Mis comidas >',
-                          style: TextStyle(
-                              fontFamily: 'monospace',
-                              color: TerminalTokens.cyan)),
-                    ),
-                  ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                '[preview mock sin camara real]',
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
                 ),
               ),
-            ));
+              const SizedBox(height: 8),
+              TextField(
+                controller: textCtrl,
+                style: const TextStyle(fontFamily: 'monospace'),
+                decoration: const InputDecoration(
+                  hintText: 'text_log: __________',
+                  hintStyle: TextStyle(fontFamily: 'monospace'),
+                ),
+              ),
+              const SizedBox(height: 4),
+              GestureDetector(
+                onTap: () async {
+                  final t = textCtrl.text.trim();
+                  if (t.isEmpty) return;
+                  await ref.read(logQueueProvider.notifier).addText(t);
+                  if (context.mounted) {
+                    Navigator.of(context)
+                      ..pop()
+                      ..pop();
+                  }
+                },
+                child: const Text(
+                  '[Guardar text_log]',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.cyan,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop();
+                  setState(() => _tab = 0);
+                },
+                child: const Text(
+                  'Mis comidas >',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.cyan,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

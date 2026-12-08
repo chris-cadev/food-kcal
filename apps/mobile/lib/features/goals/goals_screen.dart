@@ -45,6 +45,7 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
     });
     ref.read(goalKcalProvider.notifier).value =
         int.tryParse(_cal.text) ?? 1738;
+    ref.read(waterGoalPctProvider.notifier).value = _water;
   }
 
   @override
@@ -79,6 +80,7 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   Future<void> _saveWater() async {
     final p = await SharedPreferences.getInstance();
     await p.setDouble('goal_water', _water);
+    ref.read(waterGoalPctProvider.notifier).value = _water;
     if (!mounted) return;
     final done = _water >= 100;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(

@@ -56,6 +56,8 @@ class HpBlocks extends StatelessWidget {
     final v = value.clamp(0, 6);
     return Semantics(
       label: 'HP $v/6',
+      excludeSemantics: true,
+      container: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -104,6 +106,8 @@ class TermCommandBar extends StatelessWidget {
             Expanded(
               child: Semantics(
                 label: '[${labels[i]}]',
+                excludeSemantics: true,
+                container: true,
                 button: true,
                 child: GestureDetector(
                   onTap: () => onTap(i),
@@ -139,6 +143,8 @@ class TermCommandBar extends StatelessWidget {
             onTap: () => onTap(99),
             child: Semantics(
               label: '[+]',
+              excludeSemantics: true,
+              container: true,
               button: true,
               child: Container(
                 width: 52,

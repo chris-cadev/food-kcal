@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,7 +9,15 @@ import 'features/home/home_screen.dart';
 import 'features/log/log_sheet.dart';
 
 /// App entry. Deep links: app://log/scan, app://log/text, app://fridge/photo.
-void main() => runApp(const ProviderScope(child: FoodKcalApp()));
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // E2E (debug only): force the semantics tree so Maestro/UIAutomator can
+  // see texts on device. Release builds are untouched.
+  if (kDebugMode) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
+  runApp(const ProviderScope(child: FoodKcalApp()));
+}
 
 final _router = GoRouter(
   initialLocation: '/',

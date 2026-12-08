@@ -59,9 +59,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           onTap: (i) {
             if (i == 99) {
               showModalBottomSheet(
-                  context: context,
-                  backgroundColor: TerminalTokens.panel,
-                  builder: (_) => const LogSheet());
+                context: context,
+                backgroundColor: TerminalTokens.panel,
+                builder: (_) => const LogSheet(),
+              );
               return;
             }
             setState(() => _tab = i);
@@ -76,73 +77,83 @@ class _HudBody extends ConsumerWidget {
   const _HudBody();
 
   void _openHistory(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const HistoryScreen()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const HistoryScreen()));
   }
 
   void _openStreak(BuildContext context) {
     showDialog(
-        context: context,
-        builder: (_) => Dialog(
-              backgroundColor: TerminalTokens.panel,
-              shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.zero),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('> RACHA_S12_',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.cyan)),
-                    const SizedBox(height: 8),
-                    GridView.builder(
-                      shrinkWrap: true,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 7,
-                              mainAxisSpacing: 4,
-                              crossAxisSpacing: 4),
-                      itemCount: 28,
-                      itemBuilder: (_, i) => Container(
-                        alignment: Alignment.center,
-                        decoration: const BoxDecoration(
-                            border: Border.fromBorderSide(
-                                TerminalTokens.borderSide)),
-                        child: Text(i < 20 ? '[#]' : '[ ]',
-                            style: const TextStyle(
-                                fontFamily: 'monospace',
-                                color: TerminalTokens.lime,
-                                fontSize: 10)),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    GestureDetector(
-                      onTap: () => Navigator.of(context).pop(),
-                      child: const Text(AppStrings.understood,
-                          style: TextStyle(
-                              fontFamily: 'monospace',
-                              color: TerminalTokens.cyan)),
-                    ),
-                  ],
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: TerminalTokens.panel,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                '> RACHA_S12_',
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.cyan,
                 ),
               ),
-            ));
+              const SizedBox(height: 8),
+              GridView.builder(
+                shrinkWrap: true,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 7,
+                  mainAxisSpacing: 4,
+                  crossAxisSpacing: 4,
+                ),
+                itemCount: 28,
+                itemBuilder: (_, i) => Container(
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    border: Border.fromBorderSide(TerminalTokens.borderSide),
+                  ),
+                  child: Text(
+                    i < 20 ? '[#]' : '[ ]',
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.lime,
+                      fontSize: 10,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: const Text(
+                  AppStrings.understood,
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.cyan,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _openTodayStory(BuildContext context, WidgetRef ref) {
-    final logs =
-        ref.read(logQueueProvider).asData?.value ?? const [];
+    final logs = ref.read(logQueueProvider).asData?.value ?? const [];
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
           backgroundColor: TerminalTokens.bg,
           appBar: AppBar(
-            title: const Text('7-13 dic',
-                style: TextStyle(fontFamily: 'monospace')),
+            title: const Text(
+              '7-13 dic',
+              style: TextStyle(fontFamily: 'monospace'),
+            ),
             backgroundColor: TerminalTokens.panel,
             leading: const BackButton(),
           ),
@@ -150,25 +161,36 @@ class _HudBody extends ConsumerWidget {
             padding: const EdgeInsets.all(10),
             children: [
               const TermPanel(
-                  child: Text('> HISTORIA_S11_ 7-13 dic',
-                      style: TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.cyan))),
+                child: Text(
+                  '> HISTORIA_S11_ 7-13 dic',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.cyan,
+                  ),
+                ),
+              ),
               const SizedBox(height: 8),
               for (final l in logs)
                 TermPanel(
-                    child: Text(
-                        '${formatTime(l.createdAt)} ${(l.content ?? l.photoPath ?? l.kind)} ${(l.kcal ?? 0)}kcal',
-                        style: const TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.text,
-                            fontSize: 12))),
+                  child: Text(
+                    '${formatTime(l.createdAt)} ${(l.content ?? l.photoPath ?? l.kind)} ${(l.kcal ?? 0)}kcal',
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
               if (logs.isEmpty)
                 const TermPanel(
-                    child: Text(AppStrings.emptyToday,
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.text))),
+                  child: Text(
+                    AppStrings.emptyToday,
+                    style: TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -177,9 +199,9 @@ class _HudBody extends ConsumerWidget {
   }
 
   void _openGoals(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const GoalsScreen()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const GoalsScreen()));
   }
 
   @override
@@ -188,8 +210,13 @@ class _HudBody extends ConsumerWidget {
     final rest = ref.watch(calRestProvider);
     final hp = ref.watch(hpProvider);
     final waterMl = ref.watch(waterMlProvider);
+    final waterGoalMl = ref.watch(waterGoalMlProvider);
     final goal = ref.watch(goalKcalProvider);
-    final waterPct = ((waterMl / 2000 * 100).clamp(0, 100)).round();
+    final weight = ref.watch(latestWeightProvider);
+    final fasting = ref.watch(fastingActiveProvider);
+    final waterPct = waterGoalMl <= 0
+        ? 0
+        : ((waterMl / waterGoalMl * 100).clamp(0, 100)).round();
     final blocks = (waterPct / 10).round().clamp(0, 10);
     return ListView(
       padding: const EdgeInsets.all(10),
@@ -201,20 +228,32 @@ class _HudBody extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  GestureDetector(
-                    onTap: () => _openTodayStory(context, ref),
-                    child: const Text('> FOOD-KCAL v0.1   [HOY]',
+                  Semantics(
+                    label: 'HOY_HISTORIA',
+                    excludeSemantics: true,
+                    container: true,
+                    button: true,
+                    child: GestureDetector(
+                      onTap: () => _openTodayStory(context, ref),
+                      child: const Text(
+                        '> FOOD-KCAL v0.1   [HOY]',
                         style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.dim,
-                            fontSize: 12)),
+                          fontFamily: 'monospace',
+                          color: TerminalTokens.dim,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
                   ),
                   GestureDetector(
                     onTap: () => _openGoals(context),
-                    child: const Text('[engrane]',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.cyan)),
+                    child: const Text(
+                      '[engrane]',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.cyan,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -224,10 +263,13 @@ class _HudBody extends ConsumerWidget {
                 children: [
                   GestureDetector(
                     onTap: () => _openStreak(context),
-                    child: const Text('> boot ok_  RACHA:67',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.text)),
+                    child: const Text(
+                      '> boot ok_  RACHA:67',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.text,
+                      ),
+                    ),
                   ),
                   HpBlocks(value: hp),
                 ],
@@ -245,14 +287,21 @@ class _HudBody extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                    child: Text('[!] RESUMEN_SEMANAL LISTO\nnov 30-dic 6',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.text))),
-                Text('--->',
+                  child: Text(
+                    '[!] RESUMEN_SEMANAL LISTO\nnov 30-dic 6',
                     style: TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.cyan)),
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                    ),
+                  ),
+                ),
+                Text(
+                  '--->',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.cyan,
+                  ),
+                ),
               ],
             ),
           ),
@@ -268,51 +317,73 @@ class _HudBody extends ConsumerWidget {
                 children: [
                   Semantics(
                     label: 'CAL_RESTANTES',
+                    excludeSemantics: true,
+                    container: true,
                     button: true,
                     child: GestureDetector(
-                    onTap: () => showDialog(
+                      onTap: () => showDialog(
                         context: context,
-                        builder: (_) => const _HealthDialog()),
-                    child: const Text('CAL_RESTANTES',
+                        builder: (_) => const _HealthDialog(),
+                      ),
+                      child: const Text(
+                        'CAL_RESTANTES',
                         style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.dim,
-                            fontSize: 12)),
+                          fontFamily: 'monospace',
+                          color: TerminalTokens.dim,
+                          fontSize: 12,
+                        ),
+                      ),
                     ),
                   ),
                   Semantics(
                     label: '[+LOG]',
+                    excludeSemantics: true,
+                    container: true,
                     button: true,
                     child: GestureDetector(
-                    onTap: () => showModalBottomSheet(
+                      onTap: () => showModalBottomSheet(
                         context: context,
                         backgroundColor: TerminalTokens.panel,
-                        builder: (_) => const LogSheet()),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 8),
-                      decoration: const BoxDecoration(
+                        builder: (_) => const LogSheet(),
+                      ),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        decoration: const BoxDecoration(
                           border: Border.fromBorderSide(
-                              TerminalTokens.borderSide)),
-                      child: const Text('[+LOG]',
+                            TerminalTokens.borderSide,
+                          ),
+                        ),
+                        child: const Text(
+                          '[+LOG]',
                           style: TextStyle(
-                              fontFamily: 'monospace',
-                              color: TerminalTokens.cyan)),
-                    ),
+                            fontFamily: 'monospace',
+                            color: TerminalTokens.cyan,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
-              Text('$rest',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 40,
-                      color: TerminalTokens.text)),
-              Text('meta $goal - ingerido ${goal - rest}',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 11)),
+              Text(
+                '$rest',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  fontSize: 40,
+                  color: TerminalTokens.text,
+                ),
+              ),
+              Text(
+                'meta $goal - ingerido ${goal - rest}',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 11,
+                ),
+              ),
               _MacroBars(),
             ],
           ),
@@ -322,49 +393,68 @@ class _HudBody extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('ULTIMOS_LOGS',
-                  style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 12)),
+              const Text(
+                'ULTIMOS_LOGS',
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 12,
+                ),
+              ),
               queue.when(
-                loading: () => const Text('loading_',
-                    style: TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.dim)),
-                error: (e, _) => Text('ERR $e',
-                    style: const TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.magenta)),
+                loading: () => const Text(
+                  'loading_',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.dim,
+                  ),
+                ),
+                error: (e, _) => Text(
+                  'ERR $e',
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.magenta,
+                  ),
+                ),
                 data: (logs) {
                   if (logs.isEmpty) {
-                    return const Text(AppStrings.emptyToday,
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.text));
+                    return const Text(
+                      AppStrings.emptyToday,
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.text,
+                      ),
+                    );
                   }
                   return Column(
                     children: [
                       for (final l in logs.take(3))
                         Text(
-                            '${formatTime(l.createdAt)} ${(l.content ?? l.photoPath ?? l.kind)} ... ${((l.kcal?.toString() ?? "pend"))} kcal',
-                            style: const TextStyle(
-                                fontFamily: 'monospace',
-                                color: TerminalTokens.text,
-                                fontSize: 12)),
+                          '${formatTime(l.createdAt)} ${(l.content ?? l.photoPath ?? l.kind)} ... ${((l.kcal?.toString() ?? "pend"))} kcal',
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
+                            color: TerminalTokens.text,
+                            fontSize: 12,
+                          ),
+                        ),
                     ],
                   );
                 },
               ),
               Semantics(
                 label: '[VER_TODO]',
+                excludeSemantics: true,
+                container: true,
                 button: true,
                 child: GestureDetector(
-                onTap: () => _openHistory(context),
-                child: const Text(AppStrings.seeAll,
+                  onTap: () => _openHistory(context),
+                  child: const Text(
+                    AppStrings.seeAll,
                     style: TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.cyan)),
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.cyan,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -375,37 +465,46 @@ class _HudBody extends ConsumerWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('AGUA [${'#' * blocks}${'-' * (10 - blocks)}] $waterPct% ${waterMl}ml',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.text,
-                      fontSize: 12)),
+              Text(
+                'AGUA [${'#' * blocks}${'-' * (10 - blocks)}] $waterMl/$waterGoalMl ml',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.text,
+                  fontSize: 12,
+                ),
+              ),
               GestureDetector(
-                onTap: () => ref
-                    .read(logQueueProvider.notifier)
-                    .addWater(250),
+                onTap: () => ref.read(logQueueProvider.notifier).addWater(250),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 4),
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: const BoxDecoration(
-                      border:
-                          Border.fromBorderSide(TerminalTokens.borderSide)),
-                  child: const Text('[+250]',
-                      style: TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.cyan)),
+                    border: Border.fromBorderSide(TerminalTokens.borderSide),
+                  ),
+                  child: const Text(
+                    '[+250]',
+                    style: TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.cyan,
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
         ),
         const SizedBox(height: 8),
-        const TermPanel(
-          child: Text('PESO 79,5kg  AYUNO prog 17:45',
-              style: TextStyle(
-                  fontFamily: 'monospace',
-                  color: TerminalTokens.text,
-                  fontSize: 12)),
+        TermPanel(
+          child: Text(
+            'PESO ${weight == null ? '—' : '${weight.toStringAsFixed(1).replaceAll('.', ',')}kg'}  AYUNO ${fasting ? 'activo' : '—'}',
+            style: const TextStyle(
+              fontFamily: 'monospace',
+              color: TerminalTokens.text,
+              fontSize: 12,
+            ),
+          ),
         ),
       ],
     );
@@ -425,22 +524,31 @@ class _HealthDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('> CALC_DETALLE_',
-                style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.cyan)),
+            const Text(
+              '> CALC_DETALLE_',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.cyan,
+              ),
+            ),
             const SizedBox(height: 8),
-            const Text('meta 1738 - ingerido 144 = 1594 rest.',
-                style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: TerminalTokens.text)),
+            const Text(
+              'meta 1738 - ingerido 144 = 1594 rest.',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.text,
+              ),
+            ),
             const SizedBox(height: 8),
             GestureDetector(
               onTap: () => Navigator.of(context).pop(),
-              child: const Text(AppStrings.understood,
-                  style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.cyan)),
+              child: const Text(
+                AppStrings.understood,
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.cyan,
+                ),
+              ),
             ),
           ],
         ),
@@ -460,11 +568,13 @@ class _MacroBars extends ConsumerWidget {
     final fat = ref.watch(consumedFatProvider);
     final protein = ref.watch(consumedProteinProvider);
     Text label(String name, int cur, int tot) => Text(
-        '$name $cur/${tot}g',
-        style: const TextStyle(
-            fontFamily: 'monospace',
-            color: TerminalTokens.dim,
-            fontSize: 12));
+      '$name $cur/${tot}g',
+      style: const TextStyle(
+        fontFamily: 'monospace',
+        color: TerminalTokens.dim,
+        fontSize: 12,
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -489,40 +599,49 @@ class HistoryScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: TerminalTokens.bg,
       appBar: AppBar(
-          title: const Text('Historial',
-              style: TextStyle(fontFamily: 'monospace')),
-          backgroundColor: TerminalTokens.panel,
-          actions: [
-            IconButton(
-              tooltip: 'Compartir',
-              icon: const Text('[share]',
-                  style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.cyan)),
-              onPressed: () {
-                final logs =
-                    ref.read(logQueueProvider).asData?.value ?? const [];
-                final body = logs
-                    .map((l) =>
-                        '${l.content ?? l.kind} ${(l.kcal ?? 0)}kcal')
-                    .join('\n');
-                showDialog(
-                    context: context,
-                    builder: (_) => Dialog(
-                          backgroundColor: TerminalTokens.panel,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Text(body.isEmpty ? 'vacio_' : body,
-                                style: const TextStyle(
-                                    fontFamily: 'monospace',
-                                    color: TerminalTokens.text)),
-                          ),
-                        ));
-                ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('shared_')));
-              },
+        title: const Text(
+          'Historial',
+          style: TextStyle(fontFamily: 'monospace'),
+        ),
+        backgroundColor: TerminalTokens.panel,
+        actions: [
+          IconButton(
+            tooltip: 'Compartir',
+            icon: const Text(
+              '[share]',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                color: TerminalTokens.cyan,
+              ),
             ),
-          ]),
+            onPressed: () {
+              final logs = ref.read(logQueueProvider).asData?.value ?? const [];
+              final body = logs
+                  .map((l) => '${l.content ?? l.kind} ${(l.kcal ?? 0)}kcal')
+                  .join('\n');
+              showDialog(
+                context: context,
+                builder: (_) => Dialog(
+                  backgroundColor: TerminalTokens.panel,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      body.isEmpty ? 'vacio_' : body,
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        color: TerminalTokens.text,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('shared_')));
+            },
+          ),
+        ],
+      ),
       body: queue.when(
         loading: () => const Center(child: Text('loading_')),
         error: (e, _) => Center(child: Text('ERR $e')),
@@ -532,10 +651,13 @@ class HistoryScreen extends ConsumerWidget {
             final log = logs[i];
             return ListTile(
               title: Text(
-                  '${log.content ?? log.photoPath ?? log.kind} ${(log.kcal ?? 0)}kcal',
-                  style: const TextStyle(fontFamily: 'monospace')),
-              subtitle: Text(formatTime(log.createdAt),
-                  style: const TextStyle(fontFamily: 'monospace')),
+                '${log.content ?? log.photoPath ?? log.kind} ${(log.kcal ?? 0)}kcal',
+                style: const TextStyle(fontFamily: 'monospace'),
+              ),
+              subtitle: Text(
+                formatTime(log.createdAt),
+                style: const TextStyle(fontFamily: 'monospace'),
+              ),
             );
           },
         ),

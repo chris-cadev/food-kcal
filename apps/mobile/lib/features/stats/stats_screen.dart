@@ -13,6 +13,38 @@ class StatsScreen extends ConsumerStatefulWidget {
 
 class _StatsScreenState extends ConsumerState<StatsScreen> {
   int _weekOffset = 0;
+  bool _pressedLeft = false;
+  bool _pressedRight = false;
+
+  Widget _arrow(
+    String label,
+    bool pressed,
+    VoidCallback onTap,
+    void Function(bool) setPressed,
+  ) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => setState(() => setPressed(true)),
+      onTapUp: (_) => setState(() => setPressed(false)),
+      onTapCancel: () => setState(() => setPressed(false)),
+      onTap: () {
+        setState(() => setPressed(false));
+        onTap();
+      },
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        alignment: Alignment.center,
+        color: pressed ? TerminalTokens.panel : Colors.transparent,
+        child: Text(
+          label,
+          style: TextStyle(
+            fontFamily: 'monospace',
+            color: pressed ? TerminalTokens.text : TerminalTokens.cyan,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +109,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     }
     final delta = kcal - prevKcal;
     final macroTotal = carbs + fat + protein;
-    final carbPct =
-        macroTotal == 0 ? 0 : ((carbs / macroTotal * 100).round());
+    final carbPct = macroTotal == 0 ? 0 : ((carbs / macroTotal * 100).round());
     final fatPct = macroTotal == 0 ? 0 : ((fat / macroTotal * 100).round());
     final protPct = macroTotal == 0
         ? 0
@@ -91,28 +122,44 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                  _weekOffset == 0
-                      ? '> STATS_ ESTA_SEMANA'
-                      : '> STATS_ SEMANA $_weekOffset',
-                  style: const TextStyle(
+              Flexible(
+                child: Semantics(
+                  label: '> STATS_',
+                  excludeSemantics: true,
+                  container: true,
+                  child: Text(
+                    _weekOffset == 0
+                        ? '> STATS_ ESTA_SEMANA'
+                        : '> STATS_ SEMANA $_weekOffset',
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
                       fontFamily: 'monospace',
-                      color: TerminalTokens.text)),
+                      color: TerminalTokens.text,
+                    ),
+                  ),
+                ),
+              ),
               Row(
                 children: [
-                  GestureDetector(
-                    onTap: () => setState(() => _weekOffset--),
-                    child: const Text('[<] ',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.cyan)),
+                  Semantics(
+                    label: 'Semana anterior',
+                    button: true,
+                    child: _arrow(
+                      '[<]',
+                      _pressedLeft,
+                      () => setState(() => _weekOffset--),
+                      (v) => _pressedLeft = v,
+                    ),
                   ),
-                  GestureDetector(
-                    onTap: () => setState(() => _weekOffset++),
-                    child: const Text('[>]',
-                        style: TextStyle(
-                            fontFamily: 'monospace',
-                            color: TerminalTokens.cyan)),
+                  Semantics(
+                    label: 'Semana siguiente',
+                    button: true,
+                    child: _arrow(
+                      '[>]',
+                      _pressedRight,
+                      () => setState(() => _weekOffset++),
+                      (v) => _pressedRight = v,
+                    ),
                   ),
                 ],
               ),
@@ -126,36 +173,55 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Text('TOTAL\n$total',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.text)),
-                  Text('COMIDAS\n$meals',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.text)),
-                  Text('KCAL\n$kcal',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.text)),
-                  Text('SEMANA\n$_weekOffset',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontFamily: 'monospace',
-                          color: TerminalTokens.dim)),
+                  Text(
+                    'TOTAL\n$total',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                    ),
+                  ),
+                  Text(
+                    'COMIDAS\n$meals',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                    ),
+                  ),
+                  Text(
+                    'KCAL\n$kcal',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text,
+                    ),
+                  ),
+                  Text(
+                    'SEMANA\n$_weekOffset',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.dim,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 4),
               GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () => setState(() => _weekOffset--),
-                child: const Text('weekly_recap_ ver semana previa',
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: const Text(
+                    'weekly_recap_ ver semana previa',
                     style: TextStyle(
-                        fontFamily: 'monospace',
-                        color: TerminalTokens.cyan,
-                        fontSize: 11)),
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.cyan,
+                      fontSize: 11,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -166,16 +232,21 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                  'PUNT_PROM $prom  PUNT_MAX $maxLog  DELTA ${delta >= 0 ? '+' : ''}$delta',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.text)),
+                'PUNT_PROM $prom  PUNT_MAX $maxLog  DELTA ${delta >= 0 ? '+' : ''}$delta',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.text,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(chart,
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.lime,
-                      fontSize: 12)),
+              Text(
+                chart,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.lime,
+                  fontSize: 12,
+                ),
+              ),
             ],
           ),
         ),
@@ -184,31 +255,41 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('BALANCE_MACROS',
-                  style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 12)),
+              const Text(
+                'BALANCE_MACROS',
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 12,
+                ),
+              ),
               TermBar(current: carbPct, total: 100),
-              Text('CARB $carbPct%${over ? ' OVER_' : ''}',
-                  style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: over
-                          ? TerminalTokens.magenta
-                          : TerminalTokens.dim,
-                      fontSize: 12)),
+              Text(
+                'CARB $carbPct%${over ? ' OVER_' : ''}',
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: over ? TerminalTokens.magenta : TerminalTokens.dim,
+                  fontSize: 12,
+                ),
+              ),
               TermBar(current: fatPct, total: 100),
-              Text('GRASA $fatPct%',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 12)),
+              Text(
+                'GRASA $fatPct%',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 12,
+                ),
+              ),
               TermBar(current: protPct, total: 100),
-              Text('PROT $protPct%',
-                  style: const TextStyle(
-                      fontFamily: 'monospace',
-                      color: TerminalTokens.dim,
-                      fontSize: 12)),
+              Text(
+                'PROT $protPct%',
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.dim,
+                  fontSize: 12,
+                ),
+              ),
             ],
           ),
         ),
