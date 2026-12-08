@@ -1,0 +1,14 @@
+# FK e2e: tabs por coordenadas. Pantalla 1280x2772, command bar ~y2300
+# (y2500 cae en la nav del sistema). S11/S12/S14.
+appId: com.example.food_kcal_mobile
+---
+- launchApp
+- tapOn:
+    point: 500,2300
+- takeScreenshot: FK_RETOS
+- tapOn:
+    point: 800,2300
+- takeScreenshot: FK_STATS
+- tapOn:
+    point: 200,2300
+- takeScreenshot: FK_HOME_BACK

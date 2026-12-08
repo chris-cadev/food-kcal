@@ -1,0 +1,7 @@
+# FK e2e: sheet +LOG y overflow check (S16/S17).
+appId: com.example.food_kcal_mobile
+---
+- launchApp
+- tapOn:
+    point: 1100,800
+- takeScreenshot: FK_ADD_SHEET

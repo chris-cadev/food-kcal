@@ -1,0 +1,6 @@
+# FK e2e: arranque. Flutter no expone texto (todo es android.view.View),
+# asi que se verifica por screenshot, igual que bitepal crawl.sh.
+appId: com.example.food_kcal_mobile
+---
+- launchApp
+- takeScreenshot: FK_HOME_00
