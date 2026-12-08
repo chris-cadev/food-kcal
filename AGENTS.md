@@ -5,6 +5,8 @@ Monorepo: `apps/mobile` Flutter + `apps/web` SvelteKit + `apps/www` Svelte stati
 ## Convenciones
 
 - Todo cambio pasa por OpenSpec: propose → apply → archive. No codificar sin proposal aprobada.
+- Idioma: código y comentarios en inglés; español solo en strings visibles al usuario (`apps/mobile/lib/l10n/`, textos Svelte).
+- Filosofías: invoca `flutter` antes de tocar `apps/mobile`, `sveltekit` antes de `apps/web|www`. `coder` implementa, `reviewer` verifica EN-code/ES-UI, `tester` corre builds.
 - Evidencia antes que síntesis: cada afirmación sobre móvil cita `adb`/dumps; sobre web cita build/check.
 - v0.x: sin compras reales, sin `Recalcular plan` en físico. Lo destructivo va al emulador `pallets_api36`.
 - Una rama por change `openspec/changes/<nombre>`.
