@@ -1,8 +1,25 @@
 # food-kcal monorepo — mise (toolchains + wrappers) + turbo (pipelines) v0.1
 
 [tasks."dev:mobile"]
-description = "Corre app Flutter en debug"
-run = "cd apps/mobile && flutter run"
+description = "Corre app Flutter en debug contra el api por WiFi/LAN (IP resuelta al invocar, nunca hardcodeada)"
+run = """
+LAN="$(hostname -I 2>/dev/null | awk '{print $1}')"
+if [ -z "$LAN" ]; then echo "sin red LAN; usa dev:mobile:emu" >&2; exit 1; fi
+cd apps/mobile && flutter run --dart-define=API_BASE_URL="http://$LAN:8080"
+"""
+
+[tasks."dev:mobile:emu"]
+description = "Corre app Flutter en emulador contra el api local (10.0.2.2, solo emulator)"
+run = "cd apps/mobile && flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:8080"
+
+[tasks."dev:all"]
+description = "Dev-loop completo: api + movil en paralelo (Ctrl+C los baja)"
+run = """
+mise run dev:api &
+API_PID=$!
+trap "kill $API_PID 2>/dev/null" EXIT INT TERM
+mise run dev:mobile
+"""
 
 [tasks."dev:web"]
 description = "Corre visor SvelteKit en dev (turbo, persistente)"
@@ -27,6 +44,14 @@ pnpm exec turbo run build
 [tasks."lint:all"]
 description = "Lint de todo el monorepo (turbo)"
 run = "pnpm exec turbo run lint check"
+
+[tasks."e2e:mobile"]
+description = "Corre smoke pack Maestro sin reinstalar driver (cero taps tras la primera corrida)"
+run = "maestro test --no-reinstall-driver apps/mobile/maestro/"
+
+[tasks."e2e:mobile:first"]
+description = "Primera corrida Maestro en un dispositivo (instala driver, un tap manual)"
+run = "maestro test apps/mobile/maestro/00-launch.yaml"
 
 [tools]
 pnpm = "10"

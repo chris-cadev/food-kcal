@@ -4,4 +4,8 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Dev-loop only: allow cleartext http:// to the local api service
+         (emulator 10.0.2.2 / host LAN). Debug builds only, never release.
+    -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>
