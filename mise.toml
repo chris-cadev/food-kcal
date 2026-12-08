@@ -12,6 +12,11 @@ run = "pnpm exec turbo run dev --filter=food-kcal-web"
 description = "Corre landing Svelte en dev (turbo, persistente)"
 run = "pnpm exec turbo run dev --filter=food-kcal-www"
 
+[tasks."dev:api"]
+description = "Corre servicio api en dev (Go, SQLite local)"
+dir = "{{ config_root }}/apps/api"
+run = "go run ./cmd/api"
+
 [tasks."build:all"]
 description = "Build de todo el monorepo (turbo + móvil)"
 run = """
@@ -25,3 +30,9 @@ run = "pnpm exec turbo run lint check"
 
 [tools]
 pnpm = "10"
+flutter = "3.47.6"
+java = "21.0.13+9.0.LTS"
+
+[env]
+ANDROID_HOME = "$HOME/android-sdk"
+ANDROID_SDK_ROOT = "$HOME/android-sdk"
