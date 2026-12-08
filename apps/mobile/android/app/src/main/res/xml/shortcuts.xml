@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="log_scan"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_scan"
+        android:shortcutLongLabel="@string/shortcut_scan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="app://log/scan" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="log_text"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_text"
+        android:shortcutLongLabel="@string/shortcut_text">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="app://log/text" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="fridge_photo"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_fridge"
+        android:shortcutLongLabel="@string/shortcut_fridge">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="app://fridge/photo" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

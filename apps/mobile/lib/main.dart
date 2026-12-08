@@ -1,18 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-void main() => runApp(const FoodKcalApp());
+import 'core/theme/app_theme.dart';
+import 'features/home/home_screen.dart';
+import 'features/log/log_sheet.dart';
 
-/// Placeholder v0.0 — rutas futuras:
-/// - app://log/scan (cámara)
-/// - app://log/text (texto + mic → LLM)
-/// - app://fridge/photo (foto refri)
+/// App entry. Deep links: app://log/scan, app://log/text, app://fridge/photo.
+void main() => runApp(const ProviderScope(child: FoodKcalApp()));
+
+final _router = GoRouter(
+  initialLocation: '/',
+  routes: [
+    GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+    GoRoute(
+      path: '/log/scan',
+      builder: (_, _) => const Scaffold(body: Center(child: LogSheet())),
+    ),
+    GoRoute(
+      path: '/log/text',
+      builder: (_, _) => const Scaffold(body: Center(child: LogSheet())),
+    ),
+    GoRoute(
+      path: '/fridge/photo',
+      builder: (_, _) =>
+          const Scaffold(body: Center(child: Text('Fridge'))),
+    ),
+  ],
+);
+
 class FoodKcalApp extends StatelessWidget {
   const FoodKcalApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Food Kcal v0.0'))),
+    return MaterialApp.router(
+      title: 'Food Kcal',
+      theme: AppTheme.light(),
+      routerConfig: _router,
     );
   }
 }
