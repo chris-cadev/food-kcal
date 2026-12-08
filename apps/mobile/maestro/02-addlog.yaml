@@ -1,7 +1,15 @@
 # FK e2e: sheet +LOG y overflow check (S16/S17).
+# Nota: el shutter real de camara seria el unico point: documentado
+# con resolucion 1280x2772 si se agrega (hoy: mock sin camara real).
 appId: com.example.food_kcal_mobile
+tags:
+  - smoke
 ---
-- launchApp
-- tapOn:
-    point: 1100,800
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "[+LOG]"
+    timeout: 10000
+- tapOn: "[+LOG]"
+- assertVisible: "> NUEVO_LOG_"
 - takeScreenshot: FK_ADD_SHEET

@@ -1,14 +1,21 @@
-# FK e2e: tabs por coordenadas. Pantalla 1280x2772, command bar ~y2300
-# (y2500 cae en la nav del sistema). S11/S12/S14.
+# FK e2e: tabs por texto (S11/S12/S14). Sin coordenadas: funciona en
+# cualquier densidad. El shutter de camara queda como unico point
+# documentado (02-addlog no lo usa: solo abre el sheet).
 appId: com.example.food_kcal_mobile
+tags:
+  - smoke
 ---
-- launchApp
-- tapOn:
-    point: 500,2300
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "[RETOS]"
+    timeout: 10000
+- tapOn: "[RETOS]"
+- assertVisible: "> RETOS_"
 - takeScreenshot: FK_RETOS
-- tapOn:
-    point: 800,2300
+- tapOn: "[STATS]"
+- assertVisible: "> STATS_"
 - takeScreenshot: FK_STATS
-- tapOn:
-    point: 200,2300
+- tapOn: "[HOY]"
+- assertVisible: "CAL_RESTANTES"
 - takeScreenshot: FK_HOME_BACK
