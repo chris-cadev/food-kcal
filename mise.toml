@@ -46,12 +46,12 @@ description = "Lint de todo el monorepo (turbo)"
 run = "pnpm exec turbo run lint check"
 
 [tasks."e2e:mobile"]
-description = "Corre smoke pack Maestro sin reinstalar driver (cero taps tras la primera corrida)"
+description = "Loop e2e Maestro en físico (driver persistente, cero taps; setup único con e2e:mobile:first)"
 run = "maestro test --no-reinstall-driver apps/mobile/maestro/"
 
 [tasks."e2e:mobile:first"]
-description = "Primera corrida Maestro en un dispositivo (instala driver, un tap manual)"
-run = "maestro test apps/mobile/maestro/00-launch.yaml"
+description = "Setup único por dispositivo: instala el driver con flag para que persista (2 taps con Remember en HyperOS)"
+run = "maestro test --no-reinstall-driver apps/mobile/maestro/00-launch.yaml"
 
 [tools]
 pnpm = "10"
