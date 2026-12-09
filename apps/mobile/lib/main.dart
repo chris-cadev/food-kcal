@@ -7,10 +7,16 @@ import 'package:go_router/go_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/home_screen.dart';
 import 'features/log/log_sheet.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// App entry. Deep links: app://log/scan, app://log/text, app://fridge/photo.
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await dotenv.load(fileName: '.env');
+  } catch (_) {
+    // No .env: local-only mock mode.
+  }
   // E2E (debug only): force the semantics tree so Maestro/UIAutomator can
   // see texts on device. Release builds are untouched.
   if (kDebugMode) {

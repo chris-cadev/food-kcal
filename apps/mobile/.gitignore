@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local LLM env (never commit the real file)
+.env
+
+# Maestro local test output
+maestro/junit.xml

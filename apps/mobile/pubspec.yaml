@@ -17,6 +17,9 @@ dependencies:
   drift_flutter: any
   path_provider: ^2.1.0
   shared_preferences: ^2.3.0
+  flutter_dotenv: ^5.2.1
+  image_picker: ^1.1.2
+  speech_to_text: ^7.0.0
 
 dev_dependencies:
   flutter_test:
