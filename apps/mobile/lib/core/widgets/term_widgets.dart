@@ -96,7 +96,7 @@ class TermCommandBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const labels = ['HOY', 'RETOS', 'STATS'];
+    const labels = ['HOY', 'RETOS', 'STATS', '_GOALS'];
     return Container(
       color: TerminalTokens.panel,
       padding: const EdgeInsets.all(8),

@@ -359,6 +359,38 @@ final hpProvider = Provider<int>((ref) {
   return hp.clamp(0, 6);
 });
 
+/// Calories burned today: -kcal of `kind=workout` logs (stored negative).
+final burnedKcalProvider = Provider<int>((ref) {
+  var total = 0;
+  for (final l in _logsOf(ref.watch(logQueueProvider))) {
+    if (l.kind == 'workout') total += -((l.kcal ?? 0));
+  }
+  return total < 0 ? 0 : total;
+});
+
+/// Minutes trained today, parsed from `content` like "Fútbol 30min".
+final burnedMinProvider = Provider<int>((ref) {
+  final re = RegExp(r'(\d+)\s*m(?:in)?\b');
+  var min = 0;
+  for (final l in _logsOf(ref.watch(logQueueProvider))) {
+    if (l.kind != 'workout') continue;
+    final m = re.firstMatch(l.content ?? '');
+    if (m != null) min += int.tryParse(m.group(1)!) ?? 0;
+  }
+  return min;
+});
+
+/// Burn meta in kcal (read-only, spec goals-settings).
+const burnMetaKcal = 209;
+
+/// Surplus over meta: max(0, burned - 209). Pure for unit testing.
+int calcSurplus(int burned, [int meta = burnMetaKcal]) =>
+    burned - meta <= 0 ? 0 : burned - meta;
+
+final burnSurplusProvider = Provider<int>((ref) {
+  return calcSurplus(ref.watch(burnedKcalProvider));
+});
+
 /// Safe HH:mm formatting, tolerates UTC `Z` suffix.
 String formatTime(String iso) {
   try {

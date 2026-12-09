@@ -9,7 +9,8 @@ import '../log/log_queue.dart';
 /// Local goals editor with SharedPreferences persistence.
 /// Recalcular plan stays blocked in v0.x physical.
 class GoalsScreen extends ConsumerStatefulWidget {
-  const GoalsScreen({super.key});
+  final bool embedded;
+  const GoalsScreen({super.key, this.embedded = false});
   @override
   ConsumerState<GoalsScreen> createState() => _GoalsScreenState();
 }
@@ -59,7 +60,12 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
 
   Future<void> _save() async {
     final v = int.tryParse(_cal.text.trim());
-    if (v == null || v <= 0 || v > 10000) {
+    if (v == null || v < 800 || v > 6000) {
+      setState(() => _err = AppStrings.outOfRange);
+      return;
+    }
+    final steps = int.tryParse(_steps.text.trim());
+    if (steps == null || steps < 1000 || steps > 50000) {
       setState(() => _err = AppStrings.outOfRange);
       return;
     }
@@ -306,6 +312,9 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
     if (!_loaded) {
       return Scaffold(
           backgroundColor: TerminalTokens.bg, body: SafeArea(child: body));
+    }
+    if (widget.embedded) {
+      return SafeArea(child: body);
     }
     // If we can pop, show an app bar with back; otherwise plain (tab use).
     return Scaffold(

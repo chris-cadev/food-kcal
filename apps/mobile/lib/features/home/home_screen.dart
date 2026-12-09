@@ -8,6 +8,9 @@ import '../../l10n/app_strings.dart';
 import '../goals/goals_screen.dart';
 import '../log/log_queue.dart';
 import '../log/log_sheet.dart';
+import '../log/log_view.dart';
+import '../log/plus_sheet.dart';
+import '../log/workout_sheets.dart';
 import '../challenges/challenges_screen.dart';
 import '../stats/stats_screen.dart';
 
@@ -48,20 +51,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       const _HudBody(),
       const ChallengesScreen(),
       const StatsScreen(),
+      const GoalsScreen(embedded: true),
+      const LogView(),
     ];
     return Scaffold(
       backgroundColor: TerminalTokens.bg,
-      body: SafeArea(child: bodies[_tab]),
+      body: SafeArea(child: bodies[_tab.clamp(0, bodies.length - 1)]),
       bottomNavigationBar: SafeArea(
         top: false,
         child: TermCommandBar(
-          index: _tab,
+          index: _tab.clamp(0, 3),
           onTap: (i) {
             if (i == 99) {
               showModalBottomSheet(
                 context: context,
                 backgroundColor: TerminalTokens.panel,
-                builder: (_) => const LogSheet(),
+                builder: (_) => PlusSheet(
+                  onOpenLogView: () => setState(() => _tab = 4),
+                ),
               );
               return;
             }
@@ -389,6 +396,8 @@ class _HudBody extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 8),
+        const _BurnCard(),
+        const SizedBox(height: 8),
         TermPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -552,6 +561,63 @@ class _HealthDialog extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Burn card: Quemadas + meta 209 + excedente +N (spec daily-hud).
+class _BurnCard extends ConsumerWidget {
+  const _BurnCard();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final burned = ref.watch(burnedKcalProvider);
+    final min = ref.watch(burnedMinProvider);
+    final surplus = ref.watch(burnSurplusProvider);
+    final state = burned == 0
+        ? 'Sin entreno hoy'
+        : (surplus > 0 ? '✓ Meta alcanzada: 209 kcal' : '✓ Registrado');
+    return TermPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Text('QUEMADAS ',
+                  style: TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.dim,
+                      fontSize: 12)),
+              Text('$burned',
+                  style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.text)),
+              const Spacer(),
+              Text(surplus > 0 ? '+$surplus' : 'META 209 kcal',
+                  style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: TerminalTokens.lime,
+                      fontSize: 11)),
+            ],
+          ),
+          Text('Calorías quemadas: $burned · Entrenamientos ${min}m · $state',
+              style: const TextStyle(
+                  fontFamily: 'monospace',
+                  color: TerminalTokens.text,
+                  fontSize: 12)),
+          GestureDetector(
+            onTap: () => showModalBottomSheet(
+              context: context,
+              backgroundColor: TerminalTokens.panel,
+              isScrollControlled: true,
+              builder: (_) => const WorkoutSearchSheet(),
+            ),
+            child: const Text('[ENTRENO]',
+                style: TextStyle(
+                    fontFamily: 'monospace',
+                    color: TerminalTokens.cyan)),
+          ),
+        ],
       ),
     );
   }
