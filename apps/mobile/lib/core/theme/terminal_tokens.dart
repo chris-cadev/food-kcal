@@ -7,7 +7,7 @@ class TerminalTokens {
   static const panel = Color(0xFF0E141B);
   static const border = Color(0xFF1E2A32);
   static const text = Color(0xFFE6EDF3);
-  static const dim = Color(0xFF8B98A5);
+  static const dim = Color(0xFFA9B6C2);
   static const cyan = Color(0xFF00F0FF);
   static const magenta = Color(0xFFFF003C);
   static const lime = Color(0xFF33FF66);
